@@ -70,24 +70,26 @@ describe('Regression: reversed interval (AC1)', () => {
 describe('Regression: 121-minute duration (AC2)', () => {
   it('rejects a booking of exactly 121 minutes', () => {
     const result = checkAvailability(
-      { start: 540, end: 661 }, // 09:00–11:01 = 121 min
+      { start: 540, end: 661 },
       false,
       NO_BOOKINGS,
       CT,
     );
-    // AC2: 661 - 540 = 121 > 120, so the booking exceeds the max duration.
+
     expect(result.available).toBe(false);
-    expect(result.reasons.some((r) => r.toLowerCase().includes('120'))).toBe(true);
+    expect(result.reasons).toContain(
+      'Booking duration exceeds the 120-minute limit. Please choose a shorter time slot.'
+    );
   });
 
   it('allows a booking of exactly 120 minutes', () => {
     const result = checkAvailability(
-      { start: 540, end: 660 }, // 09:00–11:00 = 120 min
+      { start: 540, end: 660 },
       false,
       NO_BOOKINGS,
       CT,
     );
-    // AC2: 660 - 540 = 120, which is the boundary — not strictly greater, so allowed.
+
     expect(result.available).toBe(true);
   });
 });
