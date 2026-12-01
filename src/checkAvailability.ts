@@ -37,7 +37,7 @@ export function checkAvailability(
 
   // AC2 — duration
   if (interval.end - interval.start > 120) {
-    reasons.push('Booking cannot be longer than 120 minutes.');
+    reasons.push('Booking duration exceeds the 120-minute limit. Please choose a shorter time slot.');
   }
 
   // AC3 — blocked room
